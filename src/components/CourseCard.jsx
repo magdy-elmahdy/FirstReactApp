@@ -6,7 +6,7 @@ function CourseCard(Props) {
     // const {course} = Props
     // console.log("log course:", course)
 
-    const { title: courseTitle = "UnKown", price = 0, lessions = 0, duration = 0, image, category = "UnKown", children } = Props;
+    const { title: courseTitle = "UnKown", price = 0, lessions = 0, duration = 0, image, category = "UnKown", isSpecial = false, children } = Props;
 
     // حساب المدة الإجمالية بالدقائق
     const totalDuration = lessions * duration;
@@ -46,6 +46,7 @@ function CourseCard(Props) {
                         <span className="info-label">Price:</span>
                         <span className="info-value price">{price === 0 ? "Free" : `${price} EGP`}</span>
                     </div>
+                    {isSpecial&&<span className='Special'>Special</span>}
                     {children}
 
                 </div>

@@ -159,6 +159,15 @@
 .card-button:hover .button-arrow {
     transform: translateX(4px);
 }
+.Special{
+    font-weight: bold;
+    padding: 0.5rem;
+    background-color: rgb(141, 32, 32);
+    border-radius: 0.4rem;
+    display: inline;
+    color: #FFF;
+    text-align: center;
+}
 
 /* =========================================
    التجاوب مع الشاشات الصغيرة
