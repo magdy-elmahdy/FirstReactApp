@@ -12,21 +12,21 @@ function App() {
   // console.log('result',result);
   // مينفعش احط متغيرات جوا كود ال Html
   
+  const bigCourses= courses.filter(item =>item.lessions>1)
+  console.log("bigCourses: ",bigCourses);
+
   return (
     <div className="app">
 
       <Header />
       <h1>Our Courses</h1>
-      <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        padding: '2rem'
-      }}>
-       {courses.filter(item=>item.isSpecial).map(item=>{
+      <div className='courseContainer'>
+        
+        {bigCourses.length>0?(courses.filter(item=>item.isSpecial).map(item=>{
           return <CourseCard {...item} key={item.id} />
-        })}
+        })):  (<h1>No Courses Found</h1>)}
 
+        {/* بحط في الشرط الكود بين ال عشان لو هكتب اكتر من سطر )()  */}
       </div>
       <Footer />
     </div>

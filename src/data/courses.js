@@ -2,7 +2,7 @@ const courses = [
     {
     id:1,
     title: 'Html',
-    lessions: 11,
+    lessions: 25,
     // price: 2600,
     duration: 45,
     image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
@@ -12,7 +12,7 @@ const courses = [
     {
     id:2,
     title: 'Css',
-    lessions: 11,
+    lessions: 55,
     price: 1900,
     duration: 30,
     image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
@@ -21,7 +21,7 @@ const courses = [
   },{
     id:3,
     title: 'React Masterclass',
-    lessions: 13,
+    lessions: 90,
     price: 2600,
     duration: 70,
     image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
