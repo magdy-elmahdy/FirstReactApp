@@ -12,9 +12,9 @@ function CourseCard(Props) {
     const formattedDuration = hours > 0
         ? `${hours}h ${minutes}m`
         : `${minutes}m`;
-    function showCourseName(){
+    function showCourseName(data){
         console.log("Course name is :"+courseTitle);
-        console.log("Course price is :"+price);
+        console.log(data);
     }
     return (
         <div className="course-card" id={`Card+${id}`}>
@@ -53,7 +53,7 @@ function CourseCard(Props) {
                     View Details
                     <span className="button-arrow">→</span>
                 </button>
-                <button onClick={showCourseName}>Click to show Course Details</button>
+                <button onClick={()=>showCourseName("Hello From Click")}>Click to show Course Details</button>
             </div>
         </div>
     );
