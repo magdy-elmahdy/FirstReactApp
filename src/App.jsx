@@ -3,6 +3,7 @@ import CourseCard from './components/CourseCard';
 import Header from './components/layout/header';
 import Footer from './components/layout/footer';
 import courses from './data/courses';
+import Stats from './components/CourseStates';
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
     <div className="app">
 
       <Header />
+      <Stats courses={courses}/>
       <h1>Our Courses</h1>
       <div className='courseContainer'>
         
