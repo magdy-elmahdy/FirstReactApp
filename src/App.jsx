@@ -23,9 +23,10 @@ function App() {
         justifyContent: 'center',
         padding: '2rem'
       }}>
-       {courses.map(item=>{
+       {courses.filter(item=>item.isSpecial).map(item=>{
           return <CourseCard {...item} key={item.id} />
         })}
+
       </div>
       <Footer />
     </div>
