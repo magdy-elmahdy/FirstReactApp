@@ -2,12 +2,7 @@ import './course-card.css';
 
 // استقبال data كـ prop واحد ثم فك خصائصه
 function CourseCard(Props) {
-    console.log("log Props:", Props);
-    // const {course} = Props
-    // console.log("log course:", course)
-
     const {id, title: courseTitle = "UnKown", price = 0, lessions = 0, duration = 0, image='https://via.placeholder.com/400x250', category = "UnKown", isSpecial = false, children } = Props;
-
     // حساب المدة الإجمالية بالدقائق
     const totalDuration = lessions * duration;
 
@@ -17,7 +12,10 @@ function CourseCard(Props) {
     const formattedDuration = hours > 0
         ? `${hours}h ${minutes}m`
         : `${minutes}m`;
-
+    function showCourseName(){
+        console.log("Course name is :"+courseTitle);
+        console.log("Course price is :"+price);
+    }
     return (
         <div className="course-card" id={`Card+${id}`}>
             <div className="card-image">
@@ -55,6 +53,7 @@ function CourseCard(Props) {
                     View Details
                     <span className="button-arrow">→</span>
                 </button>
+                <button onClick={showCourseName}>Click to show Course Details</button>
             </div>
         </div>
     );
