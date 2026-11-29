@@ -13,13 +13,20 @@ function CourseCard(Props) {
         ? `${hours}h ${minutes}m`
         : `${minutes}m`;
         // Show MSg
-    function showMsg(event, name) {
-    // console.log(event.currentTarget.textContent);
-    console.log(event.currentTarget.className);
-    console.log(name);
-}
+    // function showMsg(event, name) {
+    // // console.log(event.currentTarget.textContent);
+    // console.log(event.currentTarget.className);
+    // console.log(name);
+    // }
+    function cardClicked(){
+        console.log('Card Clicked');
+    }
+    function BtnClicked(e){
+        e.stopPropagation()
+        console.log('Button Clicked');
+    }
     return (
-        <div className="course-card" id={`Card+${id}`}>
+        <div className="course-card" onClick={()=>cardClicked()} id={`Card+${id}`}>
             <div className="card-image">
                 <img src={image} alt={courseTitle} />
                 <div className="card-badge">{category || 'Programming'}</div>
@@ -55,7 +62,7 @@ function CourseCard(Props) {
                     View Details
                     <span className="button-arrow">→</span>
                 </button>
-                <button onClick={(e)=>{showMsg(e,'test Name')}} className='showBtn'>Show MSG</button>
+                <button onClick={(e)=>BtnClicked(e)} className='showBtn'>Show MSG</button>
             </div>
         </div>
     );
