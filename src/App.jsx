@@ -6,23 +6,12 @@ import courses from './data/courses';
 
 
 function App() {
-  // const HtmlCourse = {
-  //   title: 'React Masterclass',
-  //   lessions: 11,
-  //   // price: 2600,
-  //   duration: 70,
-  //   image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
-  //   category: "Frontend"
-  // };
-  // const ReactCourse = {
-  //   title: 'React Masterclass',
-  //   lessions: 11,
-  //   price: 2600,
-  //   duration: 70,
-  //   image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
-  //   category: "Backend"
-  // };
 
+  // const testArr= [1,2,3,4]
+  // const result = testArr.map(item=>item*2)
+  // console.log('result',result);
+  // مينفعش احط متغيرات جوا كود ال Html
+  
   return (
     <div className="app">
 
@@ -34,8 +23,11 @@ function App() {
         justifyContent: 'center',
         padding: '2rem'
       }}>
-        <CourseCard {...courses[0]} isSpecial={true} />
-        <CourseCard {...courses[1]} />
+       {courses.map(item=>{
+          return <CourseCard {...item} isSpecial={true} />
+        })}
+        {/* <CourseCard {...courses[0]} isSpecial={true} /> */}
+        {/* <CourseCard {...courses[1]} /> */}
       </div>
       <Footer />
     </div>
