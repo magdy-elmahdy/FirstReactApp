@@ -24,10 +24,8 @@ function App() {
         padding: '2rem'
       }}>
        {courses.map(item=>{
-          return <CourseCard {...item} isSpecial={true} />
+          return <CourseCard {...item} key={item.id} />
         })}
-        {/* <CourseCard {...courses[0]} isSpecial={true} /> */}
-        {/* <CourseCard {...courses[1]} /> */}
       </div>
       <Footer />
     </div>

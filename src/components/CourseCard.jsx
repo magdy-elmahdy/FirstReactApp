@@ -6,7 +6,7 @@ function CourseCard(Props) {
     // const {course} = Props
     // console.log("log course:", course)
 
-    const { title: courseTitle = "UnKown", price = 0, lessions = 0, duration = 0, image='https://via.placeholder.com/400x250', category = "UnKown", isSpecial = false, children } = Props;
+    const {id, title: courseTitle = "UnKown", price = 0, lessions = 0, duration = 0, image='https://via.placeholder.com/400x250', category = "UnKown", isSpecial = false, children } = Props;
 
     // حساب المدة الإجمالية بالدقائق
     const totalDuration = lessions * duration;
@@ -19,7 +19,7 @@ function CourseCard(Props) {
         : `${minutes}m`;
 
     return (
-        <div className="course-card">
+        <div className="course-card" id={`Card+${id}`}>
             <div className="card-image">
                 <img src={image} alt={courseTitle} />
                 <div className="card-badge">{category || 'Programming'}</div>
