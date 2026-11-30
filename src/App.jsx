@@ -11,16 +11,25 @@ function App() {
   // تم تصحيح الخطأ الإملائي من lessions إلى lessons
   const bigCourses = courses.filter(item => item.lessons > 1);
    const [userName , setUserName]=useState("")
+   const [searchTerm , setSearchTerm]=useState("")
+   let filteredCourses = courses.filter(item=>{
+    return item.title.toLowerCase().includes(searchTerm.toLowerCase())
+   })
+  //  مع الارو فانكشن طالما هتستعمل اقواس يبقي لازم احط ريتيرن
   return (
     <div className="app">
       <Header />
-      <Stats courses={courses}/>
+      <Stats courses={filteredCourses}/>
+      <div>
+        <label htmlFor="">Search with Course Title</label>
+        <input onChange={(e)=>setSearchTerm(e.target.value)} type="text" />
+      </div>
       
       <section style={{padding: "1rem", textAlign: "center"}}>
         <h1 style={{color: "#1f2937", marginBottom: "2rem"}}>Our Courses</h1>
         <div className='courseContainer' style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1.5rem"}}>
           {bigCourses.length > 0 ? (
-            courses.filter(item => item.isSpecial).map(item => (
+            filteredCourses.filter(item => item.isSpecial).map(item => (
               <CourseCard {...item} key={item.id} />
             ))
           ) : (
