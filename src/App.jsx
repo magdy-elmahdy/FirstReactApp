@@ -4,7 +4,7 @@ import Header from './components/layout/header';
 import Footer from './components/layout/footer';
 import courses from './data/courses';
 import Stats from './components/CourseStates';
-
+import Counter from './components/layout/Counter';
 
 function App() {
 
@@ -30,6 +30,7 @@ function App() {
 
         {/* بحط في الشرط الكود بين ال عشان لو هكتب اكتر من سطر )()  */}
       </div>
+      <Counter/>
       <Footer />
     </div>
   );
