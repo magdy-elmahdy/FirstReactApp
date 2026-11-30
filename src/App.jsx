@@ -6,11 +6,11 @@ import Footer from './components/layout/footer';
 import courses from './data/courses';
 import Stats from './components/CourseStats'; // تم تصحيح الاسم ليتطابق مع الملف
 import Counter from './components/layout/Counter';
-
+import { useState } from 'react';
 function App() {
   // تم تصحيح الخطأ الإملائي من lessions إلى lessons
   const bigCourses = courses.filter(item => item.lessons > 1);
-
+   const [userName , setUserName]=useState("")
   return (
     <div className="app">
       <Header />
@@ -30,6 +30,13 @@ function App() {
       </section>
 
       <Counter/>
+      <div>
+        <label htmlFor="">Username</label>
+        <input onChange={(e)=>setUserName(e.target.value)} type="text" />
+        {userName?<p>Welcome ,{userName}</p>:null}
+        <button onClick={(e)=>setUserName("")}>Reset Username</button>
+
+      </div>
       <Footer />
     </div>
   );
