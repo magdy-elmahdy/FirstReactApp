@@ -14,14 +14,17 @@ function Counter() {
                 </div>
             )}
             <div className="counter-controls">
-                <button className="btn decrease" onClick={() => setCounter(counter - 1)}>
+                <button disabled={counter==0} className="btn" onClick={() => setCounter(counter - 1)}>
                     <span>-</span> Decrease
                 </button>
                 <button className="btn toggle" onClick={() => setIsVisible(!isVisible)}>
                     {isVisible ? "Hide" : "Show"}
                 </button>
-                <button className="btn increase" onClick={() => setCounter(counter + 1)}>
+                <button className="btn" disabled={counter>=10} onClick={() => setCounter(counter + 1)}>
                     Increase <span>+</span>
+                </button>
+                <button className="btn " disabled={counter==0} onClick={() => setCounter(0)}>
+                    Reset 
                 </button>
             </div>
         </div>
