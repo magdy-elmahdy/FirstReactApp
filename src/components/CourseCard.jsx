@@ -1,8 +1,8 @@
+import {useState } from 'react';
 import './course-card.css';
-
 // استقبال data كـ prop واحد ثم فك خصائصه
 function CourseCard(Props) {
-    const {id, title: courseTitle = "UnKown", price = 0, lessions = 0, duration = 0, image='https://via.placeholder.com/400x250', category = "UnKown", isSpecial = false, children } = Props;
+    const {id, title: courseTitle = "UnKown",description, price = 0, lessions = 0, duration = 0, image='https://via.placeholder.com/400x250', category = "UnKown", isSpecial = false, children } = Props;
     // حساب المدة الإجمالية بالدقائق
     const totalDuration = lessions * duration;
 
@@ -13,11 +13,6 @@ function CourseCard(Props) {
         ? `${hours}h ${minutes}m`
         : `${minutes}m`;
         // Show MSg
-    // function showMsg(event, name) {
-    // // console.log(event.currentTarget.textContent);
-    // console.log(event.currentTarget.className);
-    // console.log(name);
-    // }
     function cardClicked(){
         console.log('Card Clicked');
     }
@@ -25,6 +20,7 @@ function CourseCard(Props) {
         e.stopPropagation()
         console.log('Button Clicked');
     }
+    const [isVisibleDesc, setVisibleDesc] = useState(true)
     return (
         <div className="course-card" onClick={()=>cardClicked()} id={`Card+${id}`}>
             <div className="card-image">
@@ -63,6 +59,8 @@ function CourseCard(Props) {
                     <span className="button-arrow">→</span>
                 </button>
                 <button onClick={(e)=>BtnClicked(e)} className='showBtn'>Show MSG</button>
+                {description&&<button onClick={()=>setVisibleDesc(!isVisibleDesc)}>{isVisibleDesc?"Hide Desc":"Show Desc"}</button>}
+                {isVisibleDesc? <span>{description}</span>: null}
             </div>
         </div>
     );

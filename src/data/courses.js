@@ -6,6 +6,7 @@ const courses = [
     // price: 2600,
     duration: 45,
     image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
+    description:" this is HTML Course details",
     category: "Frontend",
     isSpecial:true
   },
@@ -16,6 +17,7 @@ const courses = [
     price: 1900,
     duration: 30,
     image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
+    description:" this is HTML Course details",
     category: "Ai",
     isSpecial:true
   },{
@@ -25,8 +27,9 @@ const courses = [
     price: 2600,
     duration: 70,
     image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
+    description:'',
     category: "Backend",
-    isSpecial:false
+    isSpecial:true
   }
 ]
 export default courses;
