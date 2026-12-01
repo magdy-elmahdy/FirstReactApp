@@ -22,12 +22,30 @@ function App() {
       return true;
     })
     .filter(item => (isSpecialFilter ? item.isSpecial : true));
+    // All Filtered Courses
+    // مبدأ اطير العناصر اللي انا مش عاوزها 
+    const allFilteredCourses = courses.filter(item=>{
+      if(searchTerm && !item.title.toLowerCase().includes(searchTerm.toLowerCase())){
+        return false
+      }
+      if(typeFilter=='free'&& item.price>0){
+        return false
+      }
+      if(typeFilter=='paid'&& item.price==0){
+        return false
+      }
+      if(isSpecialFilter && !item.isSpecial){
+        return false
+      }
+      // معني الترو غير كده هاته 
+      return true
+    })
 
   return (
     <div className="app">
       <Header />
 
-      <Stats courses={filteredCourses} />
+      <Stats courses={allFilteredCourses} />
 
       {/* شريط فلترة منسق */}
       <div className="filter-bar">
@@ -70,8 +88,8 @@ function App() {
       <section className="courses-section">
         <h1 className="section-title">Our Courses</h1>
         <div className="courseContainer">
-          {filteredCourses.length > 0 ? (
-            filteredCourses.map(item => <CourseCard {...item} key={item.id} />)
+          {allFilteredCourses.length > 0 ? (
+            allFilteredCourses.map(item => <CourseCard {...item} key={item.id} />)
           ) : (
             <div className="empty-state">🔍 No Courses Found</div>
           )}

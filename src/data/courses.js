@@ -5,6 +5,7 @@ const courses = [
         title: 'HTML Basics',
         lessons: 25, // تم تصحيح lessions
         duration: 45,
+        price: 0,
         description: "Learn the fundamentals of HTML5 and semantic markup.",
         category: "Frontend",
         isSpecial: true
