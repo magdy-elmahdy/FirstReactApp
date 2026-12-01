@@ -27,7 +27,17 @@ const courses = [
         duration: 70,
         description: "",
         category: "Frontend",
-        isSpecial: true
+        isSpecial: false
+    },
+    {
+        id: 4,
+        title: 'Node.js Fundamentals',
+        lessons: 80, // تم تصحيح lessions
+        price: 500,
+        duration: 70,
+        description: "Learn the basics of Node.js, Express, and building RESTful APIs.",
+        category: "BackEnd",
+        isSpecial: false
     }
 ];
 
